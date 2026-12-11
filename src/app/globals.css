@@ -1,26 +1,283 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/* =========================================================
+   PROVIA — EMERALD GLOW DESIGN SYSTEM
+========================================================= */
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-outfit);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+:root {
+  color-scheme: dark;
+
+  /* Core backgrounds */
+  --background: #020d0a;
+  --background-raised: #061812;
+  --background-elevated: #092219;
+
+  /* Typography */
+  --foreground: #f4fff8;
+  --text-primary: #f4fff8;
+  --text-secondary: #b7d4c4;
+  --text-muted: #789889;
+
+  /* Emerald Glow brand */
+  --primary: #00e5a0;
+  --primary-bright: #39ffc0;
+  --primary-soft: #8bffd5;
+  --primary-dark: #008f62;
+
+  /* Surfaces */
+  --surface: #071d15;
+  --surface-raised: #0a281d;
+  --surface-hover: #0d3324;
+  --surface-inset: #04140e;
+
+  /* Borders */
+  --border: rgba(91, 171, 129, 0.23);
+  --border-strong: rgba(0, 229, 160, 0.48);
+  --border-glow: rgba(0, 229, 160, 0.72);
+
+  /* Status */
+  --warning: #f4c95d;
+  --danger: #fb8585;
+  --success: #39e9a5;
+
+  /* Typography */
+  --font-primary: var(--font-outfit);
+  --font-accent: var(--font-pacifico);
+
+  /* Transparent control system */
+  --control-background: transparent;
+  --control-border: rgba(0, 229, 160, 0.55);
+  --control-text: #8bffd5;
+  --control-hover: rgba(0, 229, 160, 0.075);
+}
+
+/* =========================================================
+   GLOBAL RESET
+========================================================= */
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-height: 100%;
+  background: var(--background);
+  scroll-behavior: smooth;
+  scrollbar-color: #087a55 #020d0a;
 }
 
 body {
-  background: var(--background);
+  min-height: 100vh;
+  margin: 0;
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-primary), sans-serif;
+  font-optical-sizing: auto;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  background-color: var(--background);
+  background-image:
+    radial-gradient(
+      ellipse 68% 48% at 50% -8%,
+      rgba(0, 229, 160, 0.12) 0%,
+      rgba(0, 143, 98, 0.045) 45%,
+      transparent 76%
+    ),
+    radial-gradient(
+      ellipse 48% 48% at 0% 42%,
+      rgba(0, 143, 98, 0.055) 0%,
+      transparent 74%
+    ),
+    radial-gradient(
+      ellipse 48% 48% at 100% 75%,
+      rgba(0, 143, 98, 0.045) 0%,
+      transparent 74%
+    ),
+    linear-gradient(145deg, #041710 0%, #020d0a 54%, #010907 100%);
+
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
+/* =========================================================
+   TYPOGRAPHY
+========================================================= */
+
+.font-primary {
+  font-family: var(--font-primary), sans-serif;
+}
+
+.font-script {
+  font-family: var(--font-accent), cursive;
+  font-weight: 400;
+  font-style: normal;
+}
+
+.brand-script {
+  font-family: var(--font-accent), cursive;
+  font-weight: 400;
+  color: var(--primary-bright);
+  line-height: 1.35;
+}
+
+/* =========================================================
+   LINKS AND BUTTONS
+========================================================= */
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+/*
+ * Reusable transparent outlined controls.
+ * Use these for customer-facing buttons.
+ * Do not apply solid emerald backgrounds to buttons.
+ */
+
+.provia-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 42px;
+  padding: 0.625rem 1rem;
+  border: 1px solid var(--control-border);
+  border-radius: 12px;
+  background: transparent;
+  color: var(--control-text);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  transition:
+    border-color 180ms ease,
+    color 180ms ease,
+    background-color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.provia-button:hover:not(:disabled) {
+  border-color: var(--primary-bright);
+  background: var(--control-hover);
+  color: #dffff2;
+  box-shadow: 0 0 18px rgba(0, 229, 160, 0.09);
+}
+
+.provia-button:focus-visible {
+  outline: 2px solid var(--primary-bright);
+  outline-offset: 3px;
+}
+
+.provia-button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.provia-icon-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--border-strong);
+  border-radius: 12px;
+  background: transparent;
+  color: var(--primary-soft);
+  transition:
+    border-color 180ms ease,
+    background-color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.provia-icon-button:hover:not(:disabled) {
+  border-color: var(--primary-bright);
+  background: rgba(0, 229, 160, 0.075);
+  box-shadow: 0 0 16px rgba(0, 229, 160, 0.08);
+}
+
+/* =========================================================
+   FORM ELEMENTS
+========================================================= */
+
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+/* =========================================================
+   IMAGES
+========================================================= */
+
+img {
+  max-width: 100%;
+}
+
+/* =========================================================
+   SCROLLBAR
+========================================================= */
+
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: #020d0a;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #087a55;
+  border-radius: 20px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #00c98c;
+}
+
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+/* =========================================================
+   TEXT SELECTION
+========================================================= */
+
+::selection {
+  background: rgba(0, 229, 160, 0.28);
+  color: #ffffff;
+}
+
+/* =========================================================
+   ACCESSIBILITY
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
